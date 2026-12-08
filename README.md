@@ -4,6 +4,8 @@ A minimal ERC-20 token bridge between **Base Sepolia** and **Linea Sepolia**, bu
 
 Users deposit tokens on one chain and receive them on the other. The bridge follows a **Lock & Mint** pattern inspired by the [xERC20 standard (ERC-7281)](https://ethereum-magicians.org/t/erc-7281-sovereign-bridged-tokens/14979): canonical tokens are escrowed on the source chain, and wrapped representations are minted on the destination. The bridge is bidirectional — when bridging back, wrapped tokens are burned and the originals are released.
 
+<img src=".github/readme/bridge.png" alt="The bridge form: 480 ARKV from Base Sepolia to Linea Sepolia, with the wallet's balance on each chain." width="840">
+
 ## Architecture
 
 ```
@@ -81,6 +83,23 @@ npm run dev                        # development (http://localhost:5173)
 npm run build && npm run preview   # production build + serve
 ```
 
+### Running everything locally
+
+You can also run the whole system on two local [Anvil](https://getfoundry.sh/anvil/overview) chains with the testnets' chain IDs, no testnet ETH needed:
+
+```bash
+anvil --chain-id 84532 --port 8545 --block-time 2   # "Base Sepolia"
+anvil --chain-id 59141 --port 8546 --block-time 2   # "Linea Sepolia"
+
+# Anvil has no Multicall3, which wagmi uses to read balances: copy it from Base Sepolia
+MULTICALL=0xcA11bde05977b3631167028862bE2a173976CA11
+CODE=$(cast code $MULTICALL --rpc-url https://sepolia.base.org)
+cast rpc anvil_setCode $MULTICALL $CODE --rpc-url http://localhost:8545
+cast rpc anvil_setCode $MULTICALL $CODE --rpc-url http://localhost:8546
+```
+
+Then deploy with the scripts in `contracts/script` (Anvil's first account as admin and deployer, its second as the attestor), run `Configure.s.sol` on both chains, and point the indexer, the relayer and the UI at `http://localhost:8545` and `http://localhost:8546`. The same deployer gives the same addresses on both chains, so set them in `ui/src/constants.ts`. The test token has an open `mint`, so you can fund any account with `cast send`.
+
 ### Running tests
 
 ```bash
@@ -89,6 +108,9 @@ forge test
 ```
 
 ## How it works
+
+<img src=".github/readme/history.png" alt="The History tab right after a deposit: a Bridge submitted confirmation, and a list of transfers in both directions, the new one first and pending while the relayer claims it, and the rest completed." width="840">
+
 
 1. **Deposit**: User approves the bridge and calls `deposit(token, amount, recipient)`. Tokens are locked (canonical) or burned (wrapped) and a `Deposited` event is emitted.
 2. **Index**: Ponder picks up the event and stores it.
