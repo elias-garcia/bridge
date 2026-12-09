@@ -4,7 +4,7 @@ A minimal ERC-20 token bridge between **Base Sepolia** and **Linea Sepolia**, bu
 
 Users deposit tokens on one chain and receive them on the other. The bridge follows a **Lock & Mint** pattern inspired by the [xERC20 standard (ERC-7281)](https://ethereum-magicians.org/t/erc-7281-sovereign-bridged-tokens/14979): canonical tokens are escrowed on the source chain, and wrapped representations are minted on the destination. The bridge is bidirectional — when bridging back, wrapped tokens are burned and the originals are released.
 
-<img src=".github/readme/bridge.png" alt="The bridge form: 480 ARKV from Base Sepolia to Linea Sepolia, with the wallet's balance on each chain." width="840">
+<img src=".github/readme/bridge.png" alt="The bridge form: 480 ARKV from Base Sepolia to Linea Sepolia, with the wallet's balance on each chain.">
 
 ## Architecture
 
@@ -109,7 +109,7 @@ forge test
 
 ## How it works
 
-<img src=".github/readme/history.png" alt="The History tab right after a deposit: a Bridge submitted confirmation, and a list of transfers in both directions, the new one first and pending while the relayer claims it, and the rest completed." width="840">
+<img src=".github/readme/history.png" alt="The History tab right after a deposit: a Bridge submitted confirmation, and a list of transfers in both directions, the new one first and pending while the relayer claims it, and the rest completed.">
 
 
 1. **Deposit**: User approves the bridge and calls `deposit(token, amount, recipient)`. Tokens are locked (canonical) or burned (wrapped) and a `Deposited` event is emitted.
