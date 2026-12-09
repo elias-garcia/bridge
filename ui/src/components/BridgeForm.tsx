@@ -1,12 +1,12 @@
 import { Box, Button, Flex, Text, VStack } from "@chakra-ui/react";
 import { useState, type FormEvent } from "react";
-import { formatUnits, type Chain } from "viem";
+import type { Chain } from "viem";
 import { useConnect, useConnectors, useConnection, useSwitchChain } from "wagmi";
 import { SUPPORTED_CHAINS, SUPPORTED_TOKENS } from "../constants.ts";
 import { useBridge } from "../hooks/useBridge.ts";
 import { useTokenBalance } from "../hooks/useTokenBalance.ts";
 import type { Token } from "../types.ts";
-import { parseAmount } from "../utils.ts";
+import { formatAmount, parseAmount } from "../utils.ts";
 import BridgeButton from "./BridgeButton.tsx";
 import TokenSelector from "./TokenSelector.tsx";
 
@@ -80,7 +80,7 @@ export default function BridgeForm({ onDepositSuccess }: { onDepositSuccess: () 
                 style={{ fontSize: "2rem", fontWeight: 600, border: "none", outline: "none", background: "transparent", width: "100%" }}
               />
               <Text fontSize="sm" color="gray.400" flexShrink={0}>
-                Balance: {sourceBalance !== undefined ? formatUnits(sourceBalance, token.decimals) : "0"}
+                Balance: {sourceBalance !== undefined ? formatAmount(sourceBalance, token.decimals) : "0"}
               </Text>
             </Flex>
           </Box>
@@ -123,7 +123,7 @@ export default function BridgeForm({ onDepositSuccess }: { onDepositSuccess: () 
                 {amount || "0"}
               </Text>
               <Text fontSize="sm" color="gray.400">
-                Balance: {destinationBalance !== undefined ? formatUnits(destinationBalance, token.decimals) : "0"}
+                Balance: {destinationBalance !== undefined ? formatAmount(destinationBalance, token.decimals) : "0"}
               </Text>
             </Flex>
           </Box>

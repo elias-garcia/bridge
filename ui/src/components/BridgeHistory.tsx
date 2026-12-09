@@ -1,5 +1,5 @@
 import { Badge, Box, Flex, HStack, Spinner, Text, VStack } from "@chakra-ui/react";
-import { formatUnits } from "viem";
+import { formatAmount } from "../utils.ts";
 import { useConnection } from "wagmi";
 import { useDepositsHistory } from "../hooks/useDepositsHistory.ts";
 
@@ -30,7 +30,7 @@ export default function BridgeHistory() {
           {deposits.map((deposit) => (
             <Flex key={deposit.key} justify="space-between" align="center" px={3} py={2} bg="gray.50" borderRadius="md">
               <HStack>
-                <Text fontSize="sm" fontWeight="medium">{formatUnits(deposit.amount, deposit.token.decimals)} {deposit.token.symbol}</Text>
+                <Text fontSize="sm" fontWeight="medium">{formatAmount(deposit.amount, deposit.token.decimals)} {deposit.token.symbol}</Text>
                 <Text fontSize="sm" color="gray.500">{deposit.srcChainName} → {deposit.dstChainName}</Text>
               </HStack>
               <Badge colorPalette={deposit.status === "completed" ? "green" : "orange"}>
